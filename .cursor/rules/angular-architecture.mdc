@@ -1,0 +1,56 @@
+---
+description: Convenciones globales de arquitectura Angular para el proyecto
+alwaysApply: true
+---
+
+# Regla global de arquitectura Angular
+
+Aplica estas convenciones en cualquier cambio de Angular dentro del proyecto.
+
+## 1) Standalone components (sin NgModules)
+
+```typescript
+// BAD
+@Component({ selector: 'app-user' })
+export class UserComponent {}
+@NgModule({ declarations: [UserComponent] })
+export class UserModule {}
+
+// GOOD
+@Component({
+  selector: 'app-user',
+  standalone: true,
+  imports: [],
+})
+export class UserComponent {}
+```
+
+## 2) Signals para estado reactivo
+
+```typescript
+// BAD
+private user$ = new BehaviorSubject<User | null>(null);
+
+// GOOD
+private user = signal<User | null>(null);
+userReadonly = this.user.asReadonly();
+```
+
+## 3) Inyección con inject()
+
+```typescript
+// BAD
+constructor(private http: HttpClient, private router: Router) {}
+
+// GOOD
+private http = inject(HttpClient);
+private router = inject(Router);
+```
+
+## 4) Estructura de carpetas
+
+Organiza el código siguiendo esta estructura:
+
+- `src/app/features/` para funcionalidades por dominio.
+- `src/app/shared/` para componentes, pipes y utilidades reutilizables.
+- `src/app/core/` para servicios singleton, configuración y piezas transversales.

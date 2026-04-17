@@ -1,0 +1,43 @@
+---
+description: Regla global para trazabilidad Jira en commits y TODOs
+alwaysApply: true
+---
+
+# Integracion Jira para commits y TODOs
+
+En este proyecto, cada cambio debe mantener trazabilidad con Jira.
+
+## 1) Formato obligatorio de commits
+
+Usa siempre conventional commits con clave de ticket:
+
+```text
+feat(CURSO-3): añadir rule de trazabilidad Jira
+fix(CURSO-12): corregir memory leak en UserListComponent
+```
+
+Tipos recomendados: `feat`, `fix`, `refactor`, `docs`, `style`, `test`, `chore`.
+
+## 2) TODOs con referencia de ticket
+
+Todo TODO en código debe incluir clave Jira:
+
+```typescript
+// TODO [CURSO-7]: migrar a signal inputs cuando se refactorice este componente
+```
+
+## 3) Uso del MCP para enriquecer commits
+
+Antes de proponer el mensaje de commit:
+
+- Obtener la issue con `getJiraIssue`.
+- Tomar su resumen como base del texto del commit.
+- Si no hay clave en contexto, pedirla explícitamente al usuario.
+
+## Formatos inválidos (no usar)
+
+```text
+CURSO-3: sin tipo conventional commit    -> INCORRECTO
+fix: sin clave de Jira                   -> INCORRECTO
+arreglar el bug                          -> INCORRECTO
+```

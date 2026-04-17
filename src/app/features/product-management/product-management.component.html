@@ -1,0 +1,13 @@
+<section class="product-management">
+  <h1>Gestion de productos</h1>
+
+  <ul>
+    @for (product of products$ | async; track product.id) {
+      <li>
+        <strong>{{ product.name }}</strong>
+        <span> - {{ product.price }} EUR </span>
+        <span>(stock: {{ product.stock }})</span>
+      </li>
+    }
+  </ul>
+</section>

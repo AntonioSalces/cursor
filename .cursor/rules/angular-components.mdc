@@ -1,0 +1,32 @@
+---
+description: Reglas para componentes Angular
+globs:
+  - "**/*.component.ts"
+alwaysApply: false
+---
+
+# Rule de componentes Angular
+
+Aplica estas convenciones solo en archivos `*.component.ts`.
+
+## Convenciones obligatorias
+
+- Usa `ChangeDetectionStrategy.OnPush` en todos los componentes.
+- Usa `input()` en lugar de `@Input()`.
+- Usa `output()` en lugar de `@Output()` con `EventEmitter`.
+- Usa `viewChild` o `contentChild` en lugar de decoradores `@ViewChild` o `@ContentChild`.
+- Mantén los componentes por debajo de 150 líneas cuando sea posible.
+
+## Ejemplo BAD/GOOD
+
+```typescript
+// BAD
+@Input() userName: string = '';
+@Output() userSelected = new EventEmitter<User>();
+@ViewChild('modal') modal!: ElementRef;
+
+// GOOD
+userName = input<string>('');
+userSelected = output<User>();
+modal = viewChild<ElementRef>('modal');
+```

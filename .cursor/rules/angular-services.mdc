@@ -1,0 +1,36 @@
+---
+description: Reglas para servicios Angular
+globs:
+  - "**/*.service.ts"
+alwaysApply: false
+---
+
+# Rule de servicios Angular
+
+Aplica estas convenciones solo en archivos `*.service.ts`.
+
+## Convenciones obligatorias
+
+- Declara servicios con `providedIn: 'root'` por defecto.
+- Usa `HttpClient` con tipado genérico en cada request.
+- Maneja errores HTTP con `catchError` y notificación clara al usuario.
+- Implementa cache con `shareReplay` o con `signals` cuando aplique.
+
+## Ejemplo recomendado
+
+```typescript
+@Injectable({ providedIn: 'root' })
+export class ProductsService {
+  private http = inject(HttpClient);
+
+  getProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>('/api/products').pipe(
+      catchError((error) => {
+        // notificar y propagar error
+        return throwError(() => error);
+      }),
+      shareReplay(1),
+    );
+  }
+}
+```
